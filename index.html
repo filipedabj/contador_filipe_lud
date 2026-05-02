@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dias para o Filipe e a Lud se encontrarem ♥</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #fdf7f8; --surface: #ffffff;
+      --border: rgba(180,60,80,0.18);
+      --text-primary: #1a1215; --text-secondary: #7a5560; --text-tertiary: #b08898;
+      --rose: #c94060; --rose-light: #e8738a;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1a0f12; --surface: #261519;
+        --border: rgba(200,100,120,0.2);
+        --text-primary: #f5eaec; --text-secondary: #c49aaa; --text-tertiary: #7a4f5a;
+        --rose: #e8738a; --rose-light: #f0a0b0;
+      }
+    }
+    html, body { min-height: 100vh; background: var(--bg); color: var(--text-primary); font-family: 'Inter', sans-serif; }
+    body { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2rem 1rem; min-height: 100vh; position: relative; overflow-x: hidden; }
+    .bg-petals { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+    .petal { position: absolute; border-radius: 50% 0 50% 0; opacity: 0.15; animation: fall linear infinite; }
+    @keyframes fall { 0% { transform: translateY(-30px) rotate(0deg); opacity: 0.15; } 100% { transform: translateY(110vh) rotate(360deg); opacity: 0; } }
+    .container { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; max-width: 680px; width: 100%; }
+    .title { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(20px,4.5vw,30px); font-weight: 400; font-style: italic; color: var(--text-primary); text-align: center; margin-bottom: 2.5rem; letter-spacing: 0.01em; line-height: 1.45; }
+    .heart-sep { display: inline-block; color: var(--rose); font-size: 22px; margin: 0 4px; animation: heartbeat 1.8s ease-in-out infinite; }
+    @keyframes heartbeat { 0%,100% { transform: scale(1); } 30% { transform: scale(1.3); } 50% { transform: scale(1); } 70% { transform: scale(1.18); } }
+    .cards { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; margin-bottom: 2rem; }
+    .card { background: var(--surface); border: 0.5px solid var(--border); border-radius: 18px; padding: 1.4rem 1.1rem; min-width: 100px; text-align: center; position: relative; overflow: hidden; }
+    .card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--rose), var(--rose-light)); border-radius: 18px 18px 0 0; }
+    .num { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(32px,7vw,48px); font-weight: 500; color: var(--text-primary); letter-spacing: -0.02em; line-height: 1; margin-bottom: 8px; display: block; }
+    .label { font-size: 11px; font-weight: 400; color: var(--text-tertiary); text-transform: uppercase; letter-spacing: 0.14em; }
+    .sep { font-family: 'Playfair Display', serif; font-size: 30px; color: var(--text-tertiary); align-self: center; margin-bottom: 1rem; opacity: 0.35; }
+    .date-display { font-size: 13px; color: var(--text-secondary); margin-bottom: 1.4rem; letter-spacing: 0.04em; font-weight: 300; }
+    .date-display strong { color: var(--rose); font-weight: 500; }
+    .edit-toggle { background: transparent; border: 0.5px solid var(--border); border-radius: 8px; font-family: 'Inter', sans-serif; font-size: 12px; color: var(--text-tertiary); padding: 5px 14px; cursor: pointer; transition: border-color 0.2s, color 0.2s; margin-bottom: 1.2rem; letter-spacing: 0.04em; }
+    .edit-toggle:hover { border-color: var(--rose); color: var(--rose); }
+    .edit-panel { display: none; flex-direction: column; align-items: center; gap: 10px; background: var(--surface); border: 0.5px solid var(--border); border-radius: 14px; padding: 1.2rem 1.4rem; margin-bottom: 1rem; width: 100%; max-width: 360px; }
+    .edit-panel.open { display: flex; }
+    .edit-panel label { font-size: 12px; color: var(--text-secondary); font-weight: 300; letter-spacing: 0.06em; text-transform: uppercase; align-self: flex-start; }
+    input[type="date"] { font-family: 'Inter', sans-serif; font-size: 14px; color: var(--text-primary); background: var(--bg); border: 0.5px solid var(--border); border-radius: 8px; padding: 8px 12px; cursor: pointer; outline: none; width: 100%; transition: border-color 0.2s; }
+    input[type="date"]:focus { border-color: var(--rose); }
+    input[type="date"]::-webkit-calendar-picker-indicator { opacity: 0.5; cursor: pointer; }
+    .btn-row { display: flex; gap: 8px; width: 100%; }
+    .btn { font-family: 'Inter', sans-serif; font-size: 12px; padding: 8px 0; border-radius: 8px; cursor: pointer; font-weight: 400; flex: 1; letter-spacing: 0.04em; transition: background 0.2s, color 0.2s, border-color 0.2s; }
+    .btn-save { border: 0.5px solid var(--rose); background: var(--rose); color: #fff; }
+    .btn-save:hover { background: var(--rose-light); border-color: var(--rose-light); }
+    .btn-cancel { border: 0.5px solid var(--border); background: transparent; color: var(--text-secondary); }
+    .btn-cancel:hover { border-color: var(--text-secondary); }
+    .reset-hint { font-size: 11px; color: var(--text-tertiary); text-align: center; margin-top: 4px; font-weight: 300; }
+  </style>
+</head>
+<body>
+<div class="bg-petals" id="petals"></div>
+<div class="container">
+  <h1 class="title">Dias para o Filipe e a Lud<br>se encontrarem <span class="heart-sep">♥</span></h1>
+  <div class="cards">
+    <div class="card"><span class="num" id="d-days">--</span><span class="label">dias</span></div>
+    <span class="sep">·</span>
+    <div class="card"><span class="num" id="d-hours">--</span><span class="label">horas</span></div>
+    <span class="sep">·</span>
+    <div class="card"><span class="num" id="d-mins">--</span><span class="label">minutos</span></div>
+    <span class="sep">·</span>
+    <div class="card"><span class="num" id="d-secs">--</span><span class="label">segundos</span></div>
+  </div>
+  <p class="date-display" id="date-display"></p>
+  <button class="edit-toggle" id="edit-toggle" onclick="toggleEdit()">alterar data</button>
+  <div class="edit-panel" id="edit-panel">
+    <label>nova data do encontro</label>
+    <input type="date" id="target-date" />
+    <div class="btn-row">
+      <button class="btn btn-cancel" onclick="cancelEdit()">cancelar</button>
+      <button class="btn btn-save" onclick="saveDate()">salvar</button>
+    </div>
+    <p class="reset-hint">deixe em branco e salve para voltar ao padrão (27/05/2026)</p>
+  </div>
+</div>
+<script>
+(function () {
+  var DEFAULT_DATE = '2026-05-27';
+  var KEY = 'lud_filipe_custom_date';
+  var COLORS = ['#c94060','#e8738a','#f0a0b0','#d4536e','#f7c5cf'];
+
+  function makePetals() {
+    var c = document.getElementById('petals');
+    for (var i = 0; i < 22; i++) {
+      var p = document.createElement('div');
+      p.className = 'petal';
+      p.style.left = Math.random() * 100 + '%';
+      p.style.top = '-5%';
+      p.style.background = COLORS[Math.floor(Math.random() * COLORS.length)];
+      var size = 4 + Math.random() * 7;
+      p.style.width = size + 'px';
+      p.style.height = size + 'px';
+      p.style.animationDuration = (7 + Math.random() * 12) + 's';
+      p.style.animationDelay = (Math.random() * 10) + 's';
+      c.appendChild(p);
+    }
+  }
+
+  function getActiveDate() {
+    return localStorage.getItem(KEY) || DEFAULT_DATE;
+  }
+
+  function formatDate(val) {
+    var d = new Date(val + 'T00:00:00');
+    return d.toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' });
+  }
+
+  function updateDisplay() {
+    var val = getActiveDate();
+    var isCustom = !!localStorage.getItem(KEY);
+    var el = document.getElementById('date-display');
+    el.innerHTML = 'encontro em <strong>' + formatDate(val) + '</strong>'
+      + (isCustom ? ' <span style="font-size:11px;opacity:0.55">(personalizado)</span>' : '');
+  }
+
+  function pad(n) { return String(n).padStart(2, '0'); }
+
+  function tick() {
+    var diff = new Date(getActiveDate() + 'T00:00:00') - new Date();
+    if (diff <= 0) {
+      ['d-days','d-hours','d-mins','d-secs'].forEach(function(id) {
+        document.getElementById(id).textContent = '00';
+      });
+      return;
+    }
+    var s = Math.floor(diff / 1000);
+    document.getElementById('d-days').textContent  = pad(Math.floor(s / 86400));
+    document.getElementById('d-hours').textContent = pad(Math.floor((s % 86400) / 3600));
+    document.getElementById('d-mins').textContent  = pad(Math.floor((s % 3600) / 60));
+    document.getElementById('d-secs').textContent  = pad(s % 60);
+  }
+
+  window.toggleEdit = function () {
+    var panel = document.getElementById('edit-panel');
+    var open = panel.classList.toggle('open');
+    document.getElementById('edit-toggle').textContent = open ? 'fechar' : 'alterar data';
+    if (open) document.getElementById('target-date').value = getActiveDate();
+  };
+
+  window.cancelEdit = function () {
+    document.getElementById('edit-panel').classList.remove('open');
+    document.getElementById('edit-toggle').textContent = 'alterar data';
+  };
+
+  window.saveDate = function () {
+    var val = document.getElementById('target-date').value;
+    if (val && val !== DEFAULT_DATE) {
+      localStorage.setItem(KEY, val);
+    } else {
+      localStorage.removeItem(KEY);
+    }
+    updateDisplay();
+    cancelEdit();
+    tick();
+  };
+
+  makePetals();
+  updateDisplay();
+  tick();
+  setInterval(tick, 1000);
+})();
+</script>
+</body>
+</html>
